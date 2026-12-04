@@ -172,7 +172,7 @@
     },
     {
       "id": "drs-012",
-      "name": "Lidl Clarehall",
+      "name": "Dealz Clarehall",
       "eircode": "D17 V522",
       "area": "Clarehall",
       "returnType": "reverse-vending-machine",
@@ -1192,7 +1192,7 @@
     },
     {
       "id": "drs-080",
-      "name": "Aldi Ballymun",
+      "name": "Dealz Ballymun",
       "eircode": "D11 XW32",
       "area": "Ballymun",
       "returnType": "reverse-vending-machine",
