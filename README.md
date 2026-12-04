@@ -51,3 +51,25 @@ https://cicangeorgealin.github.io/cican-ecoloop/
 The protected original V1 baseline is kept on branch `v1-baseline-2026-11-26`.
 
 © CICAN GEORGE ALIN · CICAN ECOLOOP
+
+
+## Dublin Re-turn discovery map
+
+The public return-point discovery map is available at:
+
+https://cicangeorgealin.github.io/cican-ecoloop/return-map.html
+
+It adds a searchable, mobile-first Leaflet map, shop/area/Eircode search, a staged map-pin loader, GPS centring, Google Maps directions, access-verification filters and a quick 15c/25c deposit estimator. The original journey tracker, history, survey log, recycling log, calculator, and data portability remain in the main application.
+
+### Location data and verification
+
+- `data/return-points.json` contains a selected set of Dublin and County Dublin reverse-vending-machine listings discovered through the independent Is It Full? directory: https://isitfull.ie/find/dublin/
+- The official Re-turn locator remains the authoritative consumer source: https://re-turn.ie/#WhereToReturn
+- Directory inclusion is not proof of current operation, exact machine position, indoor/outdoor placement, or 24-hour access.
+- Until a location is independently checked, its access classification remains `unverified`. The 24/7, outdoor, and in-store filters intentionally return only records with verified classifications; the initial dataset does not assume these facts.
+- Map positions are resolved from shop/area/Eircode text using the Photon geocoder (OpenStreetMap-based) and cached locally in the browser. A geocoded shop position is a discovery aid, not a surveyed machine coordinate.
+- The current dataset is a selected discovery list, not a complete official register and not a list of manual-only return points.
+
+### Map technology
+
+Leaflet, Leaflet.markercluster, OpenStreetMap tiles and Photon geocoding are loaded from their public services. The map is independent of CICAN TRANSPORT and CICAN DUBLIN; their map interaction patterns are references, not merged application code.
