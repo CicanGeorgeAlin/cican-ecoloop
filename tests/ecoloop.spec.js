@@ -67,6 +67,8 @@ test('return map loads directory and exposes accessible filter state', async ({ 
   await expect(page.locator('#coverageNote')).toContainText('523 listings');
   await expect(page.getByRole('link', { name: /Browse all source listings/ })).toHaveAttribute('href', 'https://isitfull.ie/find/dublin/');
   await expect(page.getByRole('link', { name: /Check live machine status/ })).toHaveAttribute('href', 'https://isitfull.ie/');
+  await expect(page.getByRole('link', { name: /Compare BinDay directory/ })).toHaveAttribute('href', 'https://www.binday.ie/machines');
+  await expect(page.locator('#comparisonNote')).toContainText('not a live availability feed');
   const outdoor = page.locator('[data-filter="outdoor"]');
   await outdoor.click();
   await expect(outdoor).toHaveAttribute('aria-pressed', 'true');
