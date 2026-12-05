@@ -63,6 +63,8 @@ test('business academy opens a lesson and workbook saves across reload', async (
 test('return map loads directory and exposes accessible filter state', async ({ page }) => {
   await page.goto('/return-map.html');
   await expect(page.locator('#count')).toContainText('listed machine locations', { timeout: 15_000 });
+  await expect(page.locator('#coverageNote')).toContainText('selected listings');
+  await expect(page.locator('#coverageNote')).toContainText('523 listings');
   const outdoor = page.locator('[data-filter="outdoor"]');
   await outdoor.click();
   await expect(outdoor).toHaveAttribute('aria-pressed', 'true');
@@ -132,6 +134,8 @@ test('return-point directory has unique IDs and safe, consistent location record
   const directory = await response.json();
   expect(Array.isArray(directory.records)).toBeTruthy();
   expect(directory.records.length).toBeGreaterThan(0);
+  expect(directory.sourceSnapshotCount).toBeGreaterThan(directory.records.length);
+  expect(directory.sourceSnapshotDate).toMatch(/^2026-12-05$/);
 
   const ids = directory.records.map(record => record.id);
   expect(new Set(ids).size).toBe(ids.length);
