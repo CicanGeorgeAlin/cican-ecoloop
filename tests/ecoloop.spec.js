@@ -113,3 +113,15 @@ test('keyboard users can skip to content and operate the main navigation', async
   await expect(page.locator('#business')).toHaveClass(/active/);
   await expect(businessTab).toHaveClass(/active/);
 });
+
+test('workbook explains when browser storage is unavailable', async ({ page }) => {
+  await page.locator('[data-tab="business"]').click();
+  await page.locator('#wbProblem').fill('Storage failure test');
+  await page.evaluate(() => {
+    Storage.prototype.setItem = function () {
+      throw new DOMException('Storage is disabled for this test', 'QuotaExceededError');
+    };
+  });
+  await page.locator('#wbSave').click();
+  await expect(page.locator('#wbStatus')).toContainText('Could not save');
+});
