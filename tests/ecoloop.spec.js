@@ -96,3 +96,20 @@ test('mobile layout stays within the viewport and navigation remains usable', as
   }));
   expect(mapWidth.content).toBeLessThanOrEqual(mapWidth.viewport);
 });
+
+test('keyboard users can skip to content and operate the main navigation', async ({ page }) => {
+  await page.goto('/');
+  const skip = page.locator('.skip-link');
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#home')).toBeFocused();
+
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  const businessTab = nav.locator('[data-tab="business"]');
+  await businessTab.focus();
+  await expect(businessTab).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#business')).toHaveClass(/active/);
+  await expect(businessTab).toHaveClass(/active/);
+});
