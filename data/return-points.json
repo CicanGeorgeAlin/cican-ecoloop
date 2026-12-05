@@ -1643,5 +1643,16 @@
   ],
   "sourceSnapshotCount": 523,
   "sourceSnapshotDate": "2026-12-05",
-  "sourceSnapshotNote": "The independent source displayed 523 Dublin machine listings when checked. This CICAN dataset contains a selected subset only; it is not a full mirror or official register."
+  "sourceSnapshotNote": "The independent source displayed 523 Dublin machine listings when checked. This CICAN dataset contains a selected subset only; it is not a full mirror or official register.",
+  "comparisonSources": [
+    {
+      "name": "BinDay Re-turn machine finder",
+      "url": "https://www.binday.ie/machines",
+      "checked": "2026-12-05",
+      "nationalListings": 250,
+      "dublinListings": 71,
+      "scope": "Directory-level count only; individual entries have not been exhaustively matched to CICAN records.",
+      "limitations": "BinDay describes its directory as a convenience guide, not a live availability feed. The page content exposed in this review showed 25 of 250 entries; no full Dublin record-level comparison was performed."
+    }
+  ]
 }
