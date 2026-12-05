@@ -161,7 +161,10 @@ test('return-point directory has unique IDs and safe, consistent location record
   expect(response.ok()).toBeTruthy();
   const directory = await response.json();
   expect(Array.isArray(directory.records)).toBeTruthy();
-  expect(directory.records.length).toBeGreaterThan(0);
+  expect(directory.records.length).toBeGreaterThanOrEqual(133);
+  expect(directory.records.some(record => record.name === 'Aldi Adamstown' && record.eircode === 'K78 T9F4')).toBeTruthy();
+  expect(directory.records.some(record => record.name === 'Circle K Round Tower' && record.eircode === 'D22 P9T8')).toBeTruthy();
+  expect(directory.retrieved).toBe('2026-12-05');
   expect(directory.sourceSnapshotCount).toBeGreaterThan(directory.records.length);
   expect(directory.sourceSnapshotDate).toMatch(/^2026-12-05$/);
 
