@@ -87,6 +87,12 @@ test('return map loads directory and exposes accessible filter state', async ({ 
   await page.getByRole('button', { name: 'Show bulk-feed shortlist' }).click();
   await expect(page.locator('#bulkEvidence')).toBeVisible();
   await expect(page.locator('#bulkEvidence')).toContainText('Secondary source');
+  const mapDirections = page.locator('#bulkEvidence a', { hasText: 'Find shop in Maps' });
+  await expect(mapDirections).toHaveCount(3);
+  await expect(mapDirections.nth(0)).toHaveAttribute('href', /Eurospar%20Hartstown/);
+  await expect(mapDirections.nth(1)).toHaveAttribute('href', /Kelly%27s%20Newcastle/);
+  await expect(mapDirections.nth(1)).not.toHaveAttribute('href', /D22%20E7N6|D22%20RX75/);
+  await expect(mapDirections.nth(2)).toHaveAttribute('href', /Lidl%20Pottery%20Road/);
   const outdoor = page.locator('[data-filter="outdoor"]');
   await outdoor.click();
   await expect(outdoor).toHaveAttribute('aria-pressed', 'true');
