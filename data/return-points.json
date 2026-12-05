@@ -1640,5 +1640,8 @@
       "sourceType": "independent-directory",
       "lastChecked": "2026-12-04"
     }
-  ]
+  ],
+  "sourceSnapshotCount": 523,
+  "sourceSnapshotDate": "2026-12-05",
+  "sourceSnapshotNote": "The independent source displayed 523 Dublin machine listings when checked. This CICAN dataset contains a selected subset only; it is not a full mirror or official register."
 }
