@@ -125,3 +125,36 @@ test('workbook explains when browser storage is unavailable', async ({ page }) =
   await page.locator('#wbSave').click();
   await expect(page.locator('#wbStatus')).toContainText('Could not save');
 });
+
+test('return-point directory has unique IDs and safe, consistent location records', async ({ page }) => {
+  const response = await page.request.get('/data/return-points.json');
+  expect(response.ok()).toBeTruthy();
+  const directory = await response.json();
+  expect(Array.isArray(directory.records)).toBeTruthy();
+  expect(directory.records.length).toBeGreaterThan(0);
+
+  const ids = directory.records.map(record => record.id);
+  expect(new Set(ids).size).toBe(ids.length);
+
+  for (const record of directory.records) {
+    expect(record.id).toBeTruthy();
+    expect(record.name).toBeTruthy();
+    expect(record.area).toBeTruthy();
+    expect(record.source).toMatch(/^https:\/\//);
+    expect(typeof record.outdoor).toBe('boolean');
+    expect(typeof record.open24h).toBe('boolean');
+    expect(['verified', 'unverified']).toContain(record.access);
+
+    const hasLat = record.latitude !== null && record.latitude !== undefined;
+    const hasLon = record.longitude !== null && record.longitude !== undefined;
+    expect(hasLat).toBe(hasLon);
+    if (hasLat && hasLon) {
+      expect(Number.isFinite(record.latitude)).toBeTruthy();
+      expect(Number.isFinite(record.longitude)).toBeTruthy();
+      expect(record.latitude).toBeGreaterThanOrEqual(-90);
+      expect(record.latitude).toBeLessThanOrEqual(90);
+      expect(record.longitude).toBeGreaterThanOrEqual(-180);
+      expect(record.longitude).toBeLessThanOrEqual(180);
+    }
+  }
+});
