@@ -79,6 +79,14 @@ test('return map loads directory and exposes accessible filter state', async ({ 
   await expect(page.locator('#bulkEvidence')).toContainText('A96 H395');
   await expect(page.locator('#bulkEvidence')).toContainText('different published Eircodes');
   await expect(page.locator('#bulkEvidence')).toContainText('not verified');
+  const bulkToggle = page.getByRole('button', { name: 'Hide bulk-feed shortlist' });
+  await expect(bulkToggle).toHaveAttribute('aria-expanded', 'true');
+  await bulkToggle.click();
+  await expect(page.locator('#bulkEvidence')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Show bulk-feed shortlist' })).toHaveAttribute('aria-expanded', 'false');
+  await page.getByRole('button', { name: 'Show bulk-feed shortlist' }).click();
+  await expect(page.locator('#bulkEvidence')).toBeVisible();
+  await expect(page.locator('#bulkEvidence')).toContainText('Secondary source');
   const outdoor = page.locator('[data-filter="outdoor"]');
   await outdoor.click();
   await expect(outdoor).toHaveAttribute('aria-pressed', 'true');
