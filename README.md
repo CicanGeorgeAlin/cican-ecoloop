@@ -64,6 +64,7 @@ It adds a searchable, mobile-first Leaflet map, shop/area/Eircode search, a stag
 ### Location data and verification
 
 - `data/return-points.json` contains a selected set of Dublin and County Dublin reverse-vending-machine listings discovered through the independent Is It Full? directory: https://isitfull.ie/find/dublin/
+- A source coverage check on 5 December 2026 found 523 listings displayed by that independent directory; the CICAN dataset contained 109 selected records at that snapshot. The website discloses this gap so visitors do not mistake the partial dataset for a complete directory. Counts can change as the source changes.
 - The official Re-turn locator remains the authoritative consumer source: https://re-turn.ie/#WhereToReturn
 - Directory inclusion is not proof of current operation, exact machine position, indoor/outdoor placement, or 24-hour access.
 - Until a location is independently checked, its access classification remains `unverified`. The 24/7, outdoor, and in-store filters intentionally return only records with verified classifications; the initial dataset does not assume these facts.
