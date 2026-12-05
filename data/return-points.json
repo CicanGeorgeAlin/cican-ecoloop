@@ -1654,5 +1654,30 @@
       "scope": "Directory-level count only; individual entries have not been exhaustively matched to CICAN records.",
       "limitations": "BinDay describes its directory as a convenience guide, not a live availability feed. The page content exposed in this review showed 25 of 250 entries; no full Dublin record-level comparison was performed."
     }
+  ],
+  "specialCapabilities": [
+    {
+      "id": "bulk-dublin-hartstown",
+      "name": "Eurospar Hartstown",
+      "eircode": "D15 H6CF",
+      "area": "Hartstown",
+      "capability": "Bulk-feed deposit return machine",
+      "reportedDetail": "The Journal reported three machines at this location.",
+      "evidenceDate": "2026-10",
+      "source": "https://www.thejournal.ie/bulk-deposit-return-machines-7191274-Oct2026/",
+      "status": "source-reported; current operation and access not verified"
+    },
+    {
+      "id": "bulk-dublin-newcastle",
+      "name": "Newcastle Service Station",
+      "eircode": "D22 E7N6",
+      "area": "Newcastle",
+      "capability": "Bulk-feed deposit return machine",
+      "reportedDetail": "The Journal included this Dublin location in its bulk-machine list. BinDay separately describes multiple TOMRA bulk-feed machines at Kelly’s Newcastle Service Station; confirm the precise installation and current availability with the operator.",
+      "evidenceDate": "2026-10",
+      "source": "https://www.thejournal.ie/bulk-deposit-return-machines-7191274-Oct2026/",
+      "secondarySource": "https://www.binday.ie/machines",
+      "status": "source-reported; current operation and access not verified"
+    }
   ]
 }
