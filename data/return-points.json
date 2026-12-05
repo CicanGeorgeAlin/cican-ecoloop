@@ -1665,7 +1665,8 @@
       "reportedDetail": "The Journal reported three machines at this location.",
       "evidenceDate": "2026-10",
       "source": "https://www.thejournal.ie/bulk-deposit-return-machines-7191274-Oct2026/",
-      "status": "source-reported; current operation and access not verified"
+      "status": "source-reported; current operation and access not verified",
+      "directionsQuery": "Eurospar Hartstown D15 H6CF Dublin Ireland"
     },
     {
       "id": "bulk-dublin-newcastle",
@@ -1677,7 +1678,8 @@
       "evidenceDate": "2026-10",
       "source": "https://www.thejournal.ie/bulk-deposit-return-machines-7191274-Oct2026/",
       "secondarySource": "https://www.binday.ie/machines",
-      "status": "source-reported; current operation and access not verified"
+      "status": "source-reported; current operation and access not verified",
+      "directionsQuery": "Kelly's Newcastle Service Station Main Street Newcastle Dublin Ireland"
     },
     {
       "id": "bulk-dublin-lidl-pottery-road",
@@ -1688,7 +1690,8 @@
       "reportedDetail": "The Journal's published bulk-machine list includes Lidl Pottery Road, Dún Laoghaire. The article does not state the machine count at this store.",
       "evidenceDate": "2026-10",
       "source": "https://www.thejournal.ie/bulk-deposit-return-machines-7191274-Oct2026/",
-      "status": "source-reported; current operation and access not verified"
+      "status": "source-reported; current operation and access not verified",
+      "directionsQuery": "Lidl Pottery Road A96 H395 Dun Laoghaire Ireland"
     }
   ]
 }
