@@ -69,6 +69,9 @@ test('return map loads directory and exposes accessible filter state', async ({ 
   await expect(page.getByRole('link', { name: /Check live machine status/ })).toHaveAttribute('href', 'https://isitfull.ie/');
   await expect(page.getByRole('link', { name: /Compare BinDay directory/ })).toHaveAttribute('href', 'https://www.binday.ie/machines');
   await expect(page.locator('#comparisonNote')).toContainText('not a live availability feed');
+  await expect(page.locator('#comparisonNote')).toContainText('71 Dublin listings out of 250 nationally');
+  await expect(page.locator('#comparisonNote')).toContainText('2026-12-05');
+  await expect(page.locator('#comparisonNote')).toContainText('not been exhaustively matched');
   const outdoor = page.locator('[data-filter="outdoor"]');
   await outdoor.click();
   await expect(outdoor).toHaveAttribute('aria-pressed', 'true');
