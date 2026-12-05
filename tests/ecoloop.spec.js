@@ -72,6 +72,10 @@ test('return map loads directory and exposes accessible filter state', async ({ 
   await expect(page.locator('#comparisonNote')).toContainText('71 Dublin listings out of 250 nationally');
   await expect(page.locator('#comparisonNote')).toContainText('2026-12-05');
   await expect(page.locator('#comparisonNote')).toContainText('not been exhaustively matched');
+  await expect(page.locator('#bulkEvidence')).toContainText('Eurospar Hartstown');
+  await expect(page.locator('#bulkEvidence')).toContainText('D15 H6CF');
+  await expect(page.locator('#bulkEvidence')).toContainText('Newcastle Service Station');
+  await expect(page.locator('#bulkEvidence')).toContainText('not verified');
   const outdoor = page.locator('[data-filter="outdoor"]');
   await outdoor.click();
   await expect(outdoor).toHaveAttribute('aria-pressed', 'true');
