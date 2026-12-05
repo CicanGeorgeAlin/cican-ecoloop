@@ -1,0 +1,70 @@
+const { test, expect } = require('@playwright/test');
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+});
+
+test('all primary navigation tabs open their matching views', async ({ page }) => {
+  const tabs = await page.locator('[data-tab]').evaluateAll(nodes => nodes.map(n => n.dataset.tab));
+  for (const tab of tabs) {
+    await page.locator('[data-tab="' + tab + '"]').click();
+    await expect(page.locator('#' + tab)).toHaveClass(/active/);
+    await expect(page.locator('[data-tab="' + tab + '"]')).toHaveClass(/active/);
+  }
+});
+
+test('deposit calculator updates and clamps negative quantities', async ({ page }) => {
+  await page.locator('[data-tab="calculator"]').click();
+  await page.locator('#smallCount').fill('4');
+  await page.locator('#largeCount').fill('2');
+  await expect(page.locator('#calcTotal')).toHaveText('€1.10');
+  await page.locator('#smallCount').fill('-5');
+  await expect(page.locator('#calcTotal')).toHaveText('€0.50');
+});
+
+test('ledger entry persists after reload and can be exported', async ({ page }) => {
+  await page.locator('[data-tab="ledger"]').click();
+  await page.locator('#entrySmall').fill('3');
+  await page.locator('#entryLarge').fill('2');
+  await page.locator('#entryRefund').fill('0.95');
+  await page.locator('#entryNote').fill('Playwright test entry');
+  await page.locator('#addEntry').click();
+  await expect(page.locator('#ledgerCount')).toHaveText('5');
+  await page.reload();
+  await page.locator('[data-tab="ledger"]').click();
+  await expect(page.locator('#ledgerRows')).toContainText('Playwright test entry');
+  await expect(page.locator('#ledgerValue')).toHaveText('€0.95');
+});
+
+test('action mission requires evidence and records a completed activity', async ({ page }) => {
+  await page.locator('[data-tab="action"]').click();
+  await page.locator('#actionMission').selectOption('reuse');
+  await page.locator('#actionEvidence').fill('Reused a container at home; test record.');
+  await page.locator('#saveAction').click();
+  await expect(page.locator('#actionRows')).toContainText('Reused a container at home');
+  await expect(page.locator('#actionCount')).toHaveText('1');
+});
+
+test('business academy opens a lesson and workbook saves across reload', async ({ page }) => {
+  await page.locator('[data-tab="business"]').click();
+  await page.getByRole('button', { name: /Start lesson/ }).first().click();
+  await expect(page.locator('#academyLesson')).toBeVisible();
+  await expect(page.locator('#lessonTitle')).not.toBeEmpty();
+  await page.locator('#closeLesson').click();
+  await page.locator('#wbProblem').fill('Test: packaging waste at a local event');
+  await page.locator('#wbSave').click();
+  await page.reload();
+  await page.locator('[data-tab="business"]').click();
+  await expect(page.locator('#wbProblem')).toHaveValue('Test: packaging waste at a local event');
+});
+
+test('return map loads directory and exposes accessible filter state', async ({ page }) => {
+  await page.goto('/return-map.html');
+  await expect(page.locator('#count')).toContainText('listed machine locations', { timeout: 15_000 });
+  const outdoor = page.locator('[data-filter="outdoor"]');
+  await outdoor.click();
+  await expect(outdoor).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#list')).toContainText(/No locations have independently verified access details|listed machine locations/);
+});
