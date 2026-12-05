@@ -68,3 +68,31 @@ test('return map loads directory and exposes accessible filter state', async ({ 
   await expect(outdoor).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#list')).toContainText(/No locations have independently verified access details|listed machine locations/);
 });
+
+test('mobile layout stays within the viewport and navigation remains usable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('body')).toBeVisible();
+
+  const homepageWidth = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+  }));
+  expect(homepageWidth.content).toBeLessThanOrEqual(homepageWidth.viewport);
+
+  await page.locator('[data-tab="action"]').first().click();
+  await expect(page.locator('#action')).toHaveClass(/active/);
+  const actionWidth = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+  }));
+  expect(actionWidth.content).toBeLessThanOrEqual(actionWidth.viewport);
+
+  await page.goto('/return-map.html');
+  await expect(page.locator('#map')).toBeVisible();
+  const mapWidth = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+  }));
+  expect(mapWidth.content).toBeLessThanOrEqual(mapWidth.viewport);
+});
