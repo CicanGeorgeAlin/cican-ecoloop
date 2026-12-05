@@ -75,6 +75,9 @@ test('return map loads directory and exposes accessible filter state', async ({ 
   await expect(page.locator('#bulkEvidence')).toContainText('Eurospar Hartstown');
   await expect(page.locator('#bulkEvidence')).toContainText('D15 H6CF');
   await expect(page.locator('#bulkEvidence')).toContainText('Newcastle Service Station');
+  await expect(page.locator('#bulkEvidence')).toContainText('Lidl Pottery Road');
+  await expect(page.locator('#bulkEvidence')).toContainText('A96 H395');
+  await expect(page.locator('#bulkEvidence')).toContainText('different published Eircodes');
   await expect(page.locator('#bulkEvidence')).toContainText('not verified');
   const outdoor = page.locator('[data-filter="outdoor"]');
   await outdoor.click();
